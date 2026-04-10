@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeitos</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(120deg, #0c0213, #6f1e41 20%, #360124);
+        }
+
+
+        .box {
+            min-height: 150px;
+        }
+
+        .box-out {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box-in {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 1s;
+        }
+
+        .facebook {
+            background: #575cf2;
+        }
+
+        .instagram {
+            background: #f9336b;
+        }
+
+        .google {
+            background: #e00a0a;
+        }
+
+        .facebook .box-in {
+            background: #4f59af;
+        }
+
+        .instagram .box-in {
+            background: #e21a67;
+        }
+
+        .google .box-in {
+            background: #c30d0d;
+        }
+
+        .box-in i {
+            font-size: 2rem;
+            color: #fff;
+            transition: 1s;
+        }
+
+        .box-in:hover {
+            background-color: #fff;
+            color: #4f59af;
+        }
+
+        .facebook:hover i {
+            color: #4f59af;
+        }
+
+        .instagram:hover i {
+            color: #e21a67;
+        }
+
+        .google:hover i {
+            color: #c30d0d;
+        }
+
+        /*
+         * CARD
+         */
+        .myCard {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            background: #111;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+
+        .myCard::before {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            background: conic-gradient(transparent, transparent, transparent, #ff007a);
+            animation:  3s linear infinite;
+        }
+
+        .Card::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: #111;
+            border-radius: 16px;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid shadow-lg rounded-3 mt-5 mb-5 content p-5">
+
+        <div class="box p-3 d-flex flex-row justify-content-around">
+
+            <div class="box-out facebook">
+                <div class="box-in">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+            </div>
+
+            <div class="box-out instagram">
+                <div class="box-in">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+            </div>
+
+            <div class="box-out google">
+                <div class="box-in">
+                    <i class="fa-brands fa-google"></i>
+                </div>
+            </div>
+
+        </div>
+    </div><!-- container -->
+
+
+    <div class="container-fluid shadow-lg rounded-3 mt-5 mb-5 content p-5">
+        
+        <div class="box p-3 d-flex flex-row justify-content-around">
+
+            <div class="myCard"></div>
+
+        </div>
+    </div><!-- container -->
+
+
+
+</body>
+
+</html>

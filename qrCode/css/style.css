@@ -1,0 +1,14 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #228936 0%, #24dd7d 98%);
+    min-height: 100vh;
+}
+
+.qr-code.active {
+    display: block;
+}
