@@ -4,16 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Efeitos</title>
+    <title>Coca-Cola | Premium Experience</title>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <style>
+        :root {
+            --coca-red: #e3120b;
+            --coca-dark: #1a1a1a;
+            --transition-main: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -23,63 +28,158 @@
         body {
             height: 100vh;
             width: 100%;
-            background: linear-gradient(120deg, #000000, #370008);
+            background: radial-gradient(circle at center, #2c0004 0%, #000000 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .box {
-            width: 400px;
-            border: 1px solid #ff0000;
-            padding: 40px 60px;
-            border-radius: 10px;
-            background: linear-gradient(120deg, #ff0000, #ff0000);
-            box-shadow: 1px 1px 30px 10px #ff0000;
-            transition: all 0.5s ease;
+        /* O Container do Card */
+        .glass-card {
             position: relative;
+            width: 380px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px;
+            transition: var(--transition-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .box:hover {
-            width: 600px;
+        /* Expansão Lateral Suave */
+        .glass-card:hover {
+            width: 700px;
+            background: rgba(227, 18, 11, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(227, 18, 11, 0.2);
         }
 
+        /* Tipografia de Impacto */
         h1 {
-            color: #FFF;
-            font-size: 3rem;
+            font-family: 'Bebas Neue', sans-serif;
+            color: #fff;
+            font-size: 5rem;
+            line-height: 0.9;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            z-index: 2;
+            transition: var(--transition-main);
+        }
+
+        .glass-card:hover h1 {
+            transform: translateX(20px);
+            color: var(--coca-red);
+            text-shadow: 0 0 15px rgba(227, 18, 11, 0.6);
         }
 
         p {
-            width: 300px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            max-width: 280px;
+            line-height: 1.6;
+            opacity: 1;
+            transition: var(--transition-main);
+            z-index: 2;
+        }
+
+        .glass-card:hover p {
+            max-width: 350px;
+            transform: translateX(20px);
             color: #fff;
         }
 
-        button {
-            margin-top: 20px;
-            color: #fff;
+        /* Botão Minimalista */
+        .btn-cta {
+            margin-top: 30px;
+            width: fit-content;
+            padding: 12px 35px;
+            border-radius: 50px;
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            transition: var(--transition-main);
+            z-index: 2;
         }
 
-        img {
-            display: none;
+        .btn-cta:hover {
+            background: var(--coca-red);
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(227, 18, 11, 0.4);
+            transform: translateX(25px) scale(1.05);
+        }
+
+        /* A Estrela: Imagem da Garrafa */
+        .product-img {
             position: absolute;
-            top: -120px;
-            right: 80px;
-            width: 120px;
-            transform: rotate(15deg);
-            transition: all 0.5s ease;
+            top: 50%;
+            right: -50px;
+            /* Escondida parcialmente */
+            transform: translateY(-50%) rotate(15deg);
+            width: 200px;
+            filter: drop-shadow(0 0 0px transparent);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .box:hover img {
-            animation: girar 1s linear;
-            display: block;
+        .glass-card:hover .product-img {
+            right: 20px;
+            opacity: 1;
+            transform: translateY(-55%) rotate(-5deg);
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.8));
         }
 
-        @keyframes girar {
-            from {
-                transform: rotate(0deg);
-                scale: 50%;
+        /* Círculo de Brilho ao Fundo (Efeito Decorativo) */
+        .circle-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0px;
+            height: 0px;
+            background: var(--coca-red);
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0;
+            transition: var(--transition-main);
+            z-index: 0;
+        }
+
+        .glass-card:hover .circle-bg {
+            width: 300px;
+            height: 300px;
+            opacity: 0.3;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .glass-card {
+                width: 90%;
+                height: auto;
+                padding: 40px 30px;
             }
 
-            to {
-                transform: rotate(360deg);
-                scale: 100%;
+            .glass-card:hover {
+                width: 95%;
+                height: auto;
+            }
+
+            .product-img {
+                width: 150px;
+                right: -20px;
+            }
+
+            h1 {
+                font-size: 3.5rem;
             }
         }
     </style>
@@ -87,22 +187,20 @@
 
 <body>
 
-    <div class="container-fluid d-flex justify-content-center align-items-center vh-100">
+    <div class="glass-card">
+        <div class="circle-bg"></div>
 
-        <div class="box">
+        <h1>COCA<br>COLA</h1>
 
-            <h1>COCACOLA</h1>
+        <p>
+            Sinta o sabor único e refrescante que acompanha os melhores momentos da sua vida. Uma fórmula icônica, agora em uma experiência premium.
+        </p>
 
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam nam perspiciatis deserunt nesciunt ut in odit tenetur magnam maiores.
-            </p>
+        <button type="button" class="btn-cta">Descubra Mais</button>
 
-            <button type="button" class="btn btn-light">Explore More</button>
+        <img src="img/cocacola.png" alt="Garrafa Coca Cola Premium" class="product-img">
 
-            <img src="img/cocacola.png" alt="Garrafa coca cola">
-
-        </div><!-- box -->
-    </div><!-- container -->
+    </div>
 
 </body>
 
