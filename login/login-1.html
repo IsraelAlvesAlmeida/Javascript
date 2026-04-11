@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Auth Experience</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #ff0055;
+            --secondary-color: #7000ff;
+            --transition-speed: 0.8s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            overflow: hidden;
+        }
+
+        /* Container Principal */
+        .main-container {
+            position: relative;
+            width: 850px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Formulários */
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all var(--transition-speed) ease-in-out;
+        }
+
+        .login-side {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .signup-side {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        /* Estilo Interno dos Forms */
+        form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 50px;
+            height: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        h2 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .input-group-custom {
+            width: 100%;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group-custom input:focus {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-action {
+            margin-top: 20px;
+            padding: 12px 45px;
+            border-radius: 50px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 0, 85, 0.4);
+        }
+
+        /* Painel de Sobreposição (Overlay) */
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform var(--transition-speed) ease-in-out;
+            z-index: 100;
+        }
+
+        .overlay {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 0 0;
+            color: #FFFFFF;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: transform var(--transition-speed) ease-in-out;
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transform: translateX(0);
+            transition: transform var(--transition-speed) ease-in-out;
+        }
+
+        .overlay-right {
+            right: 0;
+        }
+
+        .overlay-left {
+            transform: translateX(-20%);
+        }
+
+        /* LÓGICA DE TRANSIÇÃO (Ativada via JS) */
+        .main-container.active .login-side {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .main-container.active .signup-side {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+        }
+
+        .main-container.active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .main-container.active .overlay {
+            transform: translateX(50%);
+        }
+
+        .main-container.active .overlay-left {
+            transform: translateX(0);
+        }
+
+        .ghost-btn {
+            background: transparent;
+            border: 2px solid #fff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            color: #fff;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .ghost-btn:hover {
+            background: #fff;
+            color: var(--secondary-color);
+        }
+
+        .link {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container" id="container">
+
+        <div class="form-container signup-side">
+            <form action="#">
+                <h2>Criar Conta</h2>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Nome Completo">
+                </div>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="E-mail">
+                </div>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Senha">
+                </div>
+                <button type="button" class="btn-action">Cadastrar</button>
+            </form>
+        </div>
+
+        <div class="form-container login-side">
+            <form action="#">
+                <h2>Entrar</h2>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="E-mail">
+                </div>
+                <div class="input-group-custom">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Senha">
+                </div>
+                <a href="#" class="link">Esqueceu sua senha?</a>
+                <button type="button" class="btn-action">Entrar</button>
+            </form>
+        </div>
+
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h2>Já tem uma conta?</h2>
+                    <p>Faça o login para continuar acessando seus projetos.</p>
+                    <button class="ghost-btn" id="signIn">Ir para Login</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h2>Olá, Amigo!</h2>
+                    <p>Insira seus dados pessoais e comece sua jornada conosco.</p>
+                    <button class="ghost-btn" id="signUp">Criar Conta</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+
+        signUpButton.addEventListener('click', () => {
+            container.classList.add("active");
+        });
+
+        signInButton.addEventListener('click', () => {
+            container.classList.remove("active");
+        });
+    </script>
+</body>
+
+</html>
